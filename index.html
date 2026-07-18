@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>李晏敏 · 把过载变成判断</title>
+<meta name="description" content="李晏敏的作品集 —— 用低认知负荷的设计，把过载、分散、看不懂的信息，变成一眼可读、可行动的判断。" />
+<style>
+  :root{
+    --paper:#faf9f7; --paper-2:#f3f1ed; --ink:#16161a; --ink-2:#4a4a52;
+    --muted:#8a8a93; --line:#e4e0d9; --accent:#2748d8; --accent-soft:#eef1fd;
+    --serif: "Songti SC","Source Han Serif SC","Noto Serif SC",Georgia,serif;
+    --sans: -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
+    --w: 1080px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--paper);color:var(--ink);font-family:var(--sans);
+       font-size:16px;line-height:1.75;-webkit-font-smoothing:antialiased;
+       font-feature-settings:"kern";overflow-x:hidden}
+  a{color:inherit;text-decoration:none}
+  ::selection{background:var(--accent);color:#fff}
+
+  /* ---------- nav ---------- */
+  nav{position:fixed;top:0;left:0;right:0;z-index:50;
+      backdrop-filter:saturate(180%) blur(14px);background:rgba(250,249,247,.72);
+      border-bottom:1px solid transparent;transition:border-color .3s}
+  nav.scrolled{border-bottom-color:var(--line)}
+  .nav-in{max-width:var(--w);margin:0 auto;padding:14px 28px;display:flex;
+          align-items:center;justify-content:space-between}
+  .brand{font-weight:600;letter-spacing:.02em;font-size:15px}
+  .brand span{color:var(--muted);font-weight:400;margin-left:8px;font-size:13px}
+  .nav-links{display:flex;gap:26px;font-size:13.5px;color:var(--ink-2)}
+  .nav-links a{position:relative;padding:2px 0;transition:color .2s}
+  .nav-links a::after{content:"";position:absolute;left:0;bottom:-1px;width:0;height:1px;
+                      background:var(--accent);transition:width .28s cubic-bezier(.4,0,.2,1)}
+  .nav-links a:hover{color:var(--accent)}
+  .nav-links a:hover::after{width:100%}
+  @media(max-width:640px){.nav-links{display:none}}
+
+  /* ---------- layout ---------- */
+  .wrap{max-width:var(--w);margin:0 auto;padding:0 28px}
+  section{padding:104px 0}
+  .eyebrow{font-size:12px;letter-spacing:.18em;text-transform:uppercase;
+           color:var(--muted);font-weight:600;margin-bottom:20px}
+  h2{font-family:var(--serif);font-size:clamp(26px,3.4vw,38px);line-height:1.35;
+     font-weight:600;letter-spacing:-.01em}
+  .lead{color:var(--ink-2);font-size:16.5px;max-width:60ch;margin-top:16px}
+
+  /* ---------- hero ---------- */
+  .hero{position:relative;min-height:92vh;display:flex;align-items:center;
+        padding-top:80px;overflow:hidden}
+  #field{position:absolute;inset:0;width:100%;height:100%;opacity:.55;pointer-events:none}
+  .hero-in{position:relative;z-index:1}
+  .hero h1{font-family:var(--serif);font-weight:600;letter-spacing:-.02em;
+           font-size:clamp(40px,7.2vw,82px);line-height:1.12}
+  .hero h1 .dim{color:var(--muted)}
+  .hero h1 .em{position:relative;display:inline-block}
+  .hero h1 .em::after{content:"";position:absolute;left:0;right:0;bottom:.1em;height:.34em;
+                      background:var(--accent-soft);z-index:-1;transform:scaleX(0);
+                      transform-origin:left;animation:swipe 1s cubic-bezier(.4,0,.2,1) 1.1s forwards}
+  @keyframes swipe{to{transform:scaleX(1)}}
+  .hero-sub{margin-top:30px;font-size:18px;color:var(--ink-2);max-width:54ch;line-height:1.85}
+  .hero-meta{margin-top:44px;display:flex;gap:12px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+  .chip{border:1px solid var(--line);border-radius:100px;padding:6px 15px;background:rgba(255,255,255,.6)}
+  .scroll-cue{position:absolute;bottom:38px;left:50%;transform:translateX(-50%);
+              font-size:11px;letter-spacing:.16em;color:var(--muted);text-transform:uppercase}
+  .scroll-cue i{display:block;width:1px;height:34px;background:linear-gradient(var(--muted),transparent);
+                margin:10px auto 0;animation:drop 2.2s ease-in-out infinite}
+  @keyframes drop{0%,100%{opacity:.2;transform:scaleY(.6)}50%{opacity:1;transform:scaleY(1)}}
+
+  /* ---------- thesis / through-line ---------- */
+  .thesis{background:var(--paper-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .rows{margin-top:44px;border-top:1px solid var(--line)}
+  .row{display:grid;grid-template-columns:150px 1fr 190px;gap:24px;align-items:baseline;
+       padding:22px 4px;border-bottom:1px solid var(--line);transition:background .25s,padding-left .25s}
+  .row:hover{background:rgba(255,255,255,.55);padding-left:14px}
+  .row .from{font-family:var(--serif);font-size:19px}
+  .row .what{color:var(--ink-2);font-size:15px}
+  .row .to{text-align:right;font-size:13px;color:var(--accent);font-weight:600;letter-spacing:.01em}
+  @media(max-width:720px){.row{grid-template-columns:1fr;gap:6px}.row .to{text-align:left}}
+
+  /* ---------- works ---------- */
+  .work{padding:96px 0;border-bottom:1px solid var(--line)}
+  .work:last-of-type{border-bottom:none}
+  .w-head{display:grid;grid-template-columns:1fr 300px;gap:40px;align-items:end}
+  @media(max-width:820px){.w-head{grid-template-columns:1fr;gap:18px}}
+  .w-idx{font-family:var(--serif);font-size:13px;color:var(--muted);letter-spacing:.1em}
+  .w-title{font-family:var(--serif);font-size:clamp(28px,4vw,44px);font-weight:600;
+           letter-spacing:-.015em;margin-top:8px;line-height:1.25}
+  .w-title em{font-style:normal;color:var(--muted);font-size:.5em;margin-left:12px;letter-spacing:0}
+  .w-role{font-size:13px;color:var(--muted);margin-top:14px}
+  .w-role b{color:var(--ink-2);font-weight:600}
+  .w-links{display:flex;gap:10px;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);
+       border-radius:100px;padding:8px 16px;font-size:13px;color:var(--ink-2);
+       background:rgba(255,255,255,.7);transition:.24s cubic-bezier(.4,0,.2,1)}
+  .btn:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-1px)}
+  .w-body{display:grid;grid-template-columns:1fr 1fr;gap:20px 46px;margin-top:34px}
+  @media(max-width:820px){.w-body{grid-template-columns:1fr;gap:16px}}
+  .w-body h4{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);
+             margin-bottom:8px;font-weight:600}
+  .w-body p{color:var(--ink-2);font-size:15.5px}
+  .tags{margin-top:26px;display:flex;gap:8px;flex-wrap:wrap}
+  .tag{font-size:12px;color:var(--muted);border:1px solid var(--line);border-radius:5px;
+       padding:3px 9px;background:rgba(255,255,255,.5)}
+
+  .shots{margin-top:40px;display:grid;gap:16px}
+  .shots.two{grid-template-columns:1.35fr 1fr}
+  .shots.three{grid-template-columns:1.5fr 1fr 1fr}
+  @media(max-width:820px){.shots.two,.shots.three{grid-template-columns:1fr}}
+  figure{margin:0;overflow:hidden;border:1px solid var(--line);border-radius:12px;
+         background:#fff;box-shadow:0 1px 2px rgba(20,20,25,.03)}
+  figure img{display:block;width:100%;height:100%;object-fit:cover;object-position:top left;
+             transition:transform .7s cubic-bezier(.2,.7,.3,1);will-change:transform}
+  figure:hover img{transform:scale(1.028)}
+  figcaption{font-size:12px;color:var(--muted);padding:10px 14px;border-top:1px solid var(--line);
+             background:rgba(255,255,255,.7)}
+
+  /* ---------- method ---------- */
+  .method{background:var(--ink);color:#f3f2ef}
+  .method .eyebrow{color:#7e7e8c}
+  .method h2{color:#fff}
+  .m-grid{margin-top:52px;display:grid;grid-template-columns:repeat(3,1fr);gap:34px}
+  @media(max-width:820px){.m-grid{grid-template-columns:1fr;gap:28px}}
+  .m-item{border-top:1px solid #2e2e36;padding-top:20px}
+  .m-num{font-family:var(--serif);font-size:13px;color:#6f6f7d;letter-spacing:.1em}
+  .m-item h3{font-family:var(--serif);font-size:21px;font-weight:600;margin:10px 0 10px;color:#fff}
+  .m-item p{color:#a7a7b2;font-size:14.5px}
+
+  /* ---------- footer ---------- */
+  footer{padding:78px 0 60px;text-align:center}
+  footer .f-line{font-family:var(--serif);font-size:20px;margin-bottom:26px}
+  footer .f-note{font-size:12.5px;color:var(--muted);margin-top:30px;line-height:1.9}
+
+  /* ---------- reveal ---------- */
+  .rv{opacity:0;transform:translateY(18px);transition:opacity .8s cubic-bezier(.2,.7,.3,1),
+      transform .8s cubic-bezier(.2,.7,.3,1)}
+  .rv.in{opacity:1;transform:none}
+  @media(prefers-reduced-motion:reduce){
+    .rv{opacity:1;transform:none;transition:none}
+    #field{display:none}
+    .hero h1 .em::after{animation:none;transform:scaleX(1)}
+    .scroll-cue i{animation:none}
+    html{scroll-behavior:auto}
+  }
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <div class="nav-in">
+    <div class="brand">李晏敏 <span>Yanmin Li</span></div>
+    <div class="nav-links">
+      <a href="#thesis">主线</a>
+      <a href="#works">作品</a>
+      <a href="#method">方法</a>
+      <a href="https://github.com/YanMinLiOfficial" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ===== hero ===== -->
+<header class="hero">
+  <canvas id="field"></canvas>
+  <div class="wrap hero-in">
+    <h1>把<span class="em">过载</span>，<br/>变成<span class="dim">一眼可读的</span>判断。</h1>
+    <p class="hero-sub">
+      我做的四件东西看起来毫不相干 —— 财经投研、留学预算、教材处理、一把椅子。
+      但它们解决的是同一个问题：<b>信息太多，判断太少。</b>
+    </p>
+    <div class="hero-meta">
+      <span class="chip">AI 投研</span>
+      <span class="chip">决策可视化</span>
+      <span class="chip">流程向导</span>
+      <span class="chip">智能硬件</span>
+    </div>
+  </div>
+  <div class="scroll-cue">Scroll<i></i></div>
+</header>
+
+<!-- ===== thesis ===== -->
+<section class="thesis" id="thesis">
+  <div class="wrap">
+    <div class="eyebrow rv">The Through-line</div>
+    <h2 class="rv">过载发生在哪里，<br/>我就把秩序放回哪里。</h2>
+    <p class="lead rv">
+      每一个项目的起点，都是一个人对着一堆信息，读了很久，却依然做不了决定。
+      我的工作是把那堆信息重新组织 —— 先给结论，再展开证据，复杂性按需释放。
+    </p>
+    <div class="rows">
+      <div class="row rv"><div class="from">财经资讯</div>
+        <div class="what">公告、财报、新闻、政策堆成山，读完仍不知机会与风险在哪</div>
+        <div class="to">Signal Canvas</div></div>
+      <div class="row rv"><div class="from">留学费用</div>
+        <div class="what">只有静态文字和中介式估算，看不清总账与现金流压力</div>
+        <div class="to">StudyLedger</div></div>
+      <div class="row rv"><div class="from">教材结构</div>
+        <div class="what">上千页 PDF 没有章节，处理步骤繁琐且容易出错</div>
+        <div class="to">ChapterFlow</div></div>
+      <div class="row rv"><div class="from">身体姿态</div>
+        <div class="what">久坐的人感知不到自己的坐姿，等到疼痛已经太晚</div>
+        <div class="to">椅子王</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== works ===== -->
+<div id="works">
+
+<!-- 01 Signal Canvas -->
+<section class="work wrap">
+  <div class="w-head">
+    <div>
+      <div class="w-idx rv">01 / AI 投研</div>
+      <h1 class="w-title rv">Signal Canvas<em>信号画布</em></h1>
+      <div class="w-role rv"><b>独立开发</b> · Python · 真实数据管道</div>
+    </div>
+    <div class="w-links rv">
+      <a class="btn" href="https://github.com/YanMinLiOfficial/signal-canvas" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+  </div>
+  <div class="w-body">
+    <div class="rv"><h4>问题</h4><p>散户被公告、财报、新闻淹没：读了很多文章，却形不成判断，更看不见那些「表面无关、暗中影响很大」的链条。</p></div>
+    <div class="rv"><h4>做法</h4><p>把线性资讯转成结构化的机会 / 风险信号：先给一句话结论，再展开影响路径与证据，最后才是关系图谱。</p></div>
+    <div class="rv"><h4>最难的一步</h4><p>挖「暗链」—— 用 GDELT 全球事件图谱做零 LLM 的隐性连接发现（沿用文献知识发现 LBD 的方法），再量化它到底能吃掉多少毛利（bps）。</p></div>
+    <div class="rv"><h4>诚实</h4><p>每条证据都标注：已确认事实 / AI 推断 / 未证实信号。做过点时化、无后视泄漏的验证 —— 并诚实报告负结果。</p></div>
+  </div>
+  <div class="tags rv">
+    <span class="tag">SEC EDGAR</span><span class="tag">GDELT / GKG</span><span class="tag">物料性双轴模型</span>
+    <span class="tag">LBD 隐性连接发现</span><span class="tag">可信度分级</span><span class="tag">DeepSeek</span>
+  </div>
+  <div class="shots three rv">
+    <figure><img src="assets/img/sc-01-overview.jpg" alt="Signal Canvas 概览页" loading="lazy"/>
+      <figcaption>概览 —— 先结论，后证据</figcaption></figure>
+    <figure><img src="assets/img/sc-03-graph.jpg" alt="信号图谱" loading="lazy"/>
+      <figcaption>信号图谱 —— 按需展开</figcaption></figure>
+    <figure><img src="assets/img/sc-04-detail.jpg" alt="证据回溯" loading="lazy"/>
+      <figcaption>证据回溯到原始财报</figcaption></figure>
+  </div>
+</section>
+
+<!-- 02 StudyLedger -->
+<section class="work wrap">
+  <div class="w-head">
+    <div>
+      <div class="w-idx rv">02 / 决策可视化</div>
+      <h1 class="w-title rv">StudyLedger<em>留学账本</em></h1>
+      <div class="w-role rv"><b>独立开发</b> · TypeScript · Next.js</div>
+    </div>
+    <div class="w-links rv">
+      <a class="btn" href="https://github.com/YanMinLiOfficial/study-ledger" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+  </div>
+  <div class="w-body">
+    <div class="rv"><h4>问题</h4><p>留学费用长期停留在「静态文字 + 中介式估算」，家庭做不出可信的预算决策。</p></div>
+    <div class="rv"><h4>做法</h4><p>做成一个可视化预算决策面板：输入国家、学校、学制、家庭预算，即时输出总费用、月均生活费、首年现金流压力与风险等级。</p></div>
+    <div class="rv"><h4>关键交互</h4><p>拖动预算滑杆，风险等级实时变色；切换住宿与饮食方式，图表立刻刷新；点击费用柱，直接看到这个数字的来源。</p></div>
+    <div class="rv"><h4>诚实</h4><p>每一项费用都标注数据来源与可信度 —— 估算就说是估算，不假装精确。</p></div>
+  </div>
+  <div class="tags rv">
+    <span class="tag">Next.js</span><span class="tag">TypeScript</span><span class="tag">现金流时间轴</span>
+    <span class="tag">敏感度分析</span><span class="tag">数据可信度</span>
+  </div>
+  <div class="shots two rv">
+    <figure><img src="assets/img/sl-01-overview.jpg" alt="StudyLedger 三栏工作区" loading="lazy"/>
+      <figcaption>三栏工作区 —— 输入 / 决策 / 洞察</figcaption></figure>
+    <figure><img src="assets/img/sl-03-insight.jpg" alt="洞察面板" loading="lazy"/>
+      <figcaption>洞察 —— 最敏感的变量是什么</figcaption></figure>
+  </div>
+</section>
+
+<!-- 03 ChapterFlow -->
+<section class="work wrap">
+  <div class="w-head">
+    <div>
+      <div class="w-idx rv">03 / 流程向导</div>
+      <h1 class="w-title rv">ChapterFlow<em>PDF 章节化助手</em></h1>
+      <div class="w-role rv"><b>独立开发</b> · TypeScript + Python · 本地优先</div>
+    </div>
+    <div class="w-links rv">
+      <a class="btn" href="https://github.com/YanMinLiOfficial/chapterflow-pdf" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+  </div>
+  <div class="w-body">
+    <div class="rv"><h4>问题</h4><p>把一本上千页的教材 PDF 按章节拆开，本该是件小事，却要在一堆功能按钮里反复试错。</p></div>
+    <div class="rv"><h4>做法</h4><p>它不是「PDF 工具箱」，而是一条<b>流程向导</b>：检查书签 → 识别目录 → 生成书签 → 校正页码 → 拆分 → 导出。每一步只显示当前要做的那一件事。</p></div>
+    <div class="rv"><h4>实测</h4><p>以 MIT《Mathematics for Computer Science》<b>1048 页</b>教材为例：自动检测到 1005 条书签，还原出 Part → Chapter → Section 的嵌套结构。</p></div>
+    <div class="rv"><h4>隐私</h4><p>所有处理都在本地完成，后端只监听 127.0.0.1，文件不上传任何云端。</p></div>
+  </div>
+  <div class="tags rv">
+    <span class="tag">本地优先</span><span class="tag">状态机流程</span><span class="tag">可预览可编辑</span>
+    <span class="tag">1048 页实测</span>
+  </div>
+  <div class="shots three rv">
+    <figure><img src="assets/img/cf-01-overview.jpg" alt="ChapterFlow 三栏布局" loading="lazy"/>
+      <figcaption>三栏 —— 缩略图 / 预览 / 工作流</figcaption></figure>
+    <figure><img src="assets/img/cf-02-check-bookmarks.jpg" alt="检查书签" loading="lazy"/>
+      <figcaption>自动检测 1005 条书签</figcaption></figure>
+    <figure><img src="assets/img/cf-04-split.jpg" alt="按章节拆分" loading="lazy"/>
+      <figcaption>按章节拆分，命名实时预览</figcaption></figure>
+  </div>
+</section>
+
+<!-- 04 椅子王 -->
+<section class="work wrap">
+  <div class="w-head">
+    <div>
+      <div class="w-idx rv">04 / 智能硬件 · 团队项目</div>
+      <h1 class="w-title rv">椅子王<em>主动干预的智能健康办公系统</em></h1>
+      <div class="w-role rv"><b>我负责：软件</b> · 六人团队 · 指导老师：罗涛</div>
+    </div>
+    <div class="w-links rv"><span class="btn" style="cursor:default">Keynote 提案</span></div>
+  </div>
+  <div class="w-body">
+    <div class="rv"><h4>问题</h4><p>久坐危机真正的缺口不是「不知道久坐有害」，而是<b>感知与干预之间的断层</b> —— 人感觉不到自己正在用错误的姿势，等到腰颈疼痛已经太晚。</p></div>
+    <div class="rv"><h4>做法</h4><p>让椅子从被动家具变成主动伙伴：坐垫压力传感矩阵实时分析体压分布，识别前倾、后仰、侧倾、塌腰驼背等姿态。</p></div>
+    <div class="rv"><h4>分级干预</h4><p>异常姿态持续超过 120 秒才触发 —— 在健康引导与不打断工作之间取平衡。干预方式是腰靠轻震，以及桌面植物随受力方向缓缓弯曲。</p></div>
+    <div class="rv"><h4>为什么是它</h4><p>这是同一个命题的另一种形态：前三件把<b>信息</b>的过载变成判断，这一件把<b>身体信号</b>的过载变成一次恰到好处的提醒。</p></div>
+  </div>
+  <div class="tags rv">
+    <span class="tag">压力传感矩阵</span><span class="tag">坐姿识别算法</span><span class="tag">分级干预策略</span>
+    <span class="tag">双模融合唤醒</span><span class="tag">FreeRTOS</span>
+  </div>
+  <div class="shots two rv">
+    <figure><img src="assets/img/cw-p1.jpg" alt="椅子王 提案封面" loading="lazy"/>
+      <figcaption>融合 AI 姿态感知与物理调节</figcaption></figure>
+    <figure><img src="assets/img/cw-p18.jpg" alt="坐姿识别与分级干预" loading="lazy"/>
+      <figcaption>压力矩阵 → 姿态识别 → 分级干预</figcaption></figure>
+  </div>
+</section>
+
+</div>
+
+<!-- ===== method ===== -->
+<section class="method" id="method">
+  <div class="wrap">
+    <div class="eyebrow rv">How I Work</div>
+    <h2 class="rv">我相信的三件事。</h2>
+    <div class="m-grid">
+      <div class="m-item rv">
+        <div class="m-num">01</div>
+        <h3>先结论，再证据</h3>
+        <p>让人十秒钟就有一个判断，再决定要不要往下深挖。默认不展示复杂的图谱 —— 复杂性应该按需释放，而不是劈头盖脸。</p>
+      </div>
+      <div class="m-item rv">
+        <div class="m-num">02</div>
+        <h3>诚实标注不确定</h3>
+        <p>已确认事实、AI 推断、未证实信号，必须分开标。做验证时也报告负结果 —— 一个不敢说「我不确定」的系统，不值得信任。</p>
+      </div>
+      <div class="m-item rv">
+        <div class="m-num">03</div>
+        <h3>少，但是更好</h3>
+        <p>每一步只让人做一件事。克制不是简陋，而是把认知负担从用户那里接管过来 —— 这需要在背后做更多的工作。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== footer ===== -->
+<footer>
+  <div class="wrap">
+    <div class="f-line rv">如果你也在做「让人少想一点」的事，欢迎聊聊。</div>
+    <div class="w-links rv" style="justify-content:center">
+      <a class="btn" href="https://github.com/YanMinLiOfficial" target="_blank" rel="noopener">github.com/YanMinLiOfficial ↗</a>
+    </div>
+    <p class="f-note rv">
+      这个页面本身也遵循同样的原则：一屏一件事，动效只用来引导注意力，不用来表演。<br/>
+      © 2026 李晏敏 · Yanmin Li
+    </p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* nav border on scroll */
+  var nav = document.getElementById('nav');
+  addEventListener('scroll', function(){
+    nav.classList.toggle('scrolled', scrollY > 12);
+  }, {passive:true});
+
+  /* scroll reveal */
+  var els = document.querySelectorAll('.rv');
+  if (!('IntersectionObserver' in window) || reduce){
+    els.forEach(function(e){ e.classList.add('in'); });
+  } else {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en, i){
+        if (en.isIntersecting){
+          var d = en.target.closest('.rows, .m-grid, .shots, .w-body') ? (i % 4) * 70 : 0;
+          setTimeout(function(){ en.target.classList.add('in'); }, d);
+          io.unobserve(en.target);
+        }
+      });
+    }, {threshold:.12, rootMargin:'0px 0px -8% 0px'});
+    els.forEach(function(e){ io.observe(e); });
+  }
+
+  /* hero field: noise -> order (runs once, then rests) */
+  var cv = document.getElementById('field');
+  if (cv && !reduce){
+    var ctx = cv.getContext('2d'), pts = [], W, H, dpr = Math.min(devicePixelRatio||1, 2), t0 = null;
+    function layout(){
+      W = cv.clientWidth; H = cv.clientHeight;
+      cv.width = W*dpr; cv.height = H*dpr; ctx.setTransform(dpr,0,0,dpr,0,0);
+      // keep the field contained in the lower-right — a quiet graphic element,
+      // never a wash behind the headline
+      var gw = Math.min(W*0.40, 430), gh = 132;
+      var ox = W - gw - Math.max(28,(W-1080)/2+28), oy = H*0.60;
+      if (W < 900){ gw = Math.min(W*0.70, 420); ox = (W-gw)/2; oy = H*0.78; }
+      var COLS = Math.max(10, Math.round(gw/34)), ROWS = 6, pad = 110;
+      pts = [];
+      for (var r=0;r<ROWS;r++) for (var c=0;c<COLS;c++){
+        var tx = ox + c*(gw/(COLS-1)), ty = oy + r*(gh/(ROWS-1));
+        pts.push({ sx: ox - pad + Math.random()*(gw + pad*2),
+                   sy: oy - pad + Math.random()*(gh + pad*2), tx:tx, ty:ty,
+                   a: 0.08 + 0.42*(c/COLS) * (1 - Math.abs(r-(ROWS-1)/2)/ROWS),
+                   d: Math.random()*0.45 });
+      }
+    }
+    function ease(x){ return 1 - Math.pow(1-x, 3); }
+    function frame(ts){
+      if (t0===null) t0 = ts;
+      var el = (ts - t0)/1000;
+      ctx.clearRect(0,0,W,H);
+      for (var i=0;i<pts.length;i++){
+        var p = pts[i], k = ease(Math.max(0, Math.min(1, (el - p.d)/2.0)));
+        var x = p.sx + (p.tx - p.sx)*k, y = p.sy + (p.ty - p.sy)*k;
+        // gentle drift once settled
+        if (k >= 1){ x += Math.sin(el*0.5 + i)*1.1; y += Math.cos(el*0.42 + i*0.7)*1.1; }
+        ctx.beginPath();
+        ctx.arc(x, y, k<1 ? 1.9 : 1.5, 0, 6.2832);
+        ctx.fillStyle = 'rgba(39,72,216,' + (p.a * (0.35 + 0.65*k)).toFixed(3) + ')';
+        ctx.fill();
+      }
+      if (el < 40) requestAnimationFrame(frame);
+    }
+    layout(); requestAnimationFrame(frame);
+    var rt; addEventListener('resize', function(){
+      clearTimeout(rt); rt = setTimeout(function(){ layout(); t0 = null; requestAnimationFrame(frame); }, 180);
+    });
+  }
+})();
+</script>
+</body>
+</html>
