@@ -113,6 +113,11 @@
          background:#fff;box-shadow:0 1px 2px rgba(20,20,25,.03)}
   figure img{display:block;width:100%;height:100%;object-fit:cover;object-position:top left;
              transition:transform .7s cubic-bezier(.2,.7,.3,1);will-change:transform}
+  /* 实拍照片：居中裁切，避免裁掉主体 */
+  .shots.photo{grid-template-columns:repeat(3,1fr)}
+  .shots.photo figure img{object-position:center;aspect-ratio:16/10}
+  /* 界面截图：完整显示，不裁切 */
+  .shots figure.ui img{object-fit:contain;background:#eef1ec}
   figure:hover img{transform:scale(1.028)}
   figcaption{font-size:12px;color:var(--muted);padding:10px 14px;border-top:1px solid var(--line);
              background:rgba(255,255,255,.7)}
@@ -308,25 +313,33 @@
     <div>
       <div class="w-idx rv">04 / 智能硬件 · 团队项目</div>
       <h1 class="w-title rv">椅子王<em>主动干预的智能健康办公系统</em></h1>
-      <div class="w-role rv"><b>我负责：软件</b> · 六人团队 · 指导老师：罗涛</div>
+      <div class="w-role rv"><b>我负责：软件</b>（跨平台客户端 + 姿态识别）· 六人团队 · 指导老师：罗涛</div>
     </div>
-    <div class="w-links rv"><span class="btn" style="cursor:default">Keynote 提案</span></div>
+    <div class="w-links rv">
+      <a class="btn" href="https://github.com/YanMinLiOfficial" target="_blank" rel="noopener">ChairKing ↗</a>
+    </div>
   </div>
   <div class="w-body">
     <div class="rv"><h4>问题</h4><p>久坐危机真正的缺口不是「不知道久坐有害」，而是<b>感知与干预之间的断层</b> —— 人感觉不到自己正在用错误的姿势，等到腰颈疼痛已经太晚。</p></div>
-    <div class="rv"><h4>做法</h4><p>让椅子从被动家具变成主动伙伴：坐垫压力传感矩阵实时分析体压分布，识别前倾、后仰、侧倾、塌腰驼背等姿态。</p></div>
-    <div class="rv"><h4>分级干预</h4><p>异常姿态持续超过 120 秒才触发 —— 在健康引导与不打断工作之间取平衡。干预方式是腰靠轻震，以及桌面植物随受力方向缓缓弯曲。</p></div>
-    <div class="rv"><h4>为什么是它</h4><p>这是同一个命题的另一种形态：前三件把<b>信息</b>的过载变成判断，这一件把<b>身体信号</b>的过载变成一次恰到好处的提醒。</p></div>
+    <div class="rv"><h4>我做的部分</h4><p>整套软件：macOS / iOS 的 SwiftUI 客户端（23 个 Swift 文件）、Windows 的 PySide6 客户端，以及底层 BLE 通信与姿态识别管线。</p></div>
+    <div class="rv"><h4>姿态识别</h4><p>坐垫压力矩阵经蓝牙以 ~10Hz 回传，滑动窗口取特征，用决策树模型区分正常、前倾、后仰、翘二郎腿、塌腰驼背等姿态。</p></div>
+    <div class="rv"><h4>克制的干预</h4><p>异常姿态持续超过 120 秒才触发 —— 在健康引导与不打断工作之间取平衡。提醒不是弹窗，而是一棵随专注时长生长的桌面树；久坐过久，它会先枯萎。</p></div>
   </div>
   <div class="tags rv">
-    <span class="tag">压力传感矩阵</span><span class="tag">坐姿识别算法</span><span class="tag">分级干预策略</span>
-    <span class="tag">双模融合唤醒</span><span class="tag">FreeRTOS</span>
+    <span class="tag">SwiftUI (macOS/iOS)</span><span class="tag">PySide6 (Windows)</span><span class="tag">BLE 压力矩阵</span>
+    <span class="tag">决策树姿态分类</span><span class="tag">久坐状态机</span><span class="tag">悬浮迷你窗</span>
   </div>
-  <div class="shots two rv">
-    <figure><img src="assets/img/cw-p1.jpg" alt="椅子王 提案封面" loading="lazy"/>
-      <figcaption>融合 AI 姿态感知与物理调节</figcaption></figure>
-    <figure><img src="assets/img/cw-p18.jpg" alt="坐姿识别与分级干预" loading="lazy"/>
-      <figcaption>压力矩阵 → 姿态识别 → 分级干预</figcaption></figure>
+  <div class="shots three photo rv">
+    <figure><img src="assets/img/ck-posture.jpg" alt="翘二郎腿时压力分布实时变化" loading="lazy"/>
+      <figcaption>翘二郎腿 —— 压力分布实时变化并被识别</figcaption></figure>
+    <figure class="ui"><img src="assets/img/ck-app.jpg" alt="ChairKing 计时器与分级提醒" loading="lazy"/>
+      <figcaption>客户端 —— 提醒 → 震动 → 强制的分级流程</figcaption></figure>
+    <figure><img src="assets/img/ck-hardware.jpg" alt="坐垫升降机构" loading="lazy"/>
+      <figcaption>物理干预 —— 坐垫升降机构实拍</figcaption></figure>
+  </div>
+  <div class="w-body" style="margin-top:30px">
+    <div class="rv" style="grid-column:1/-1"><h4>为什么它属于这条主线</h4>
+      <p>前三件把<b>信息</b>的过载变成判断，这一件把<b>身体信号</b>的过载变成一次恰到好处的提醒 —— 同样是「先感知，再判断，最后才打扰你」。</p></div>
   </div>
 </section>
 
