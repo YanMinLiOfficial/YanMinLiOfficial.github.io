@@ -71,17 +71,51 @@
 
   /* ---------- thesis / through-line ---------- */
   .thesis{background:var(--paper-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-  .rows{margin-top:44px;border-top:1px solid var(--line)}
-  .row{display:grid;grid-template-columns:150px 1fr 190px;gap:24px;align-items:baseline;
-       padding:22px 4px;border-bottom:1px solid var(--line);transition:background .25s,padding-left .25s}
-  .row:hover{background:rgba(255,255,255,.55);padding-left:14px}
-  .row .from{font-family:var(--serif);font-size:19px}
-  .row .what{color:var(--ink-2);font-size:15px}
-  .row .to{text-align:right;font-size:13px;color:var(--accent);font-weight:600;letter-spacing:.01em}
-  @media(max-width:720px){.row{grid-template-columns:1fr;gap:6px}.row .to{text-align:left}}
+  .journey{position:relative;height:390px;margin-top:48px;overflow:hidden;isolation:isolate;
+           border:1px solid var(--line);border-radius:24px;background:rgba(255,255,255,.48)}
+  .journey::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+                   background:radial-gradient(circle at 24% 26%,rgba(39,72,216,.08),transparent 21%),
+                              radial-gradient(circle at 56% 72%,rgba(39,72,216,.06),transparent 20%),
+                              radial-gradient(circle at 82% 25%,rgba(39,72,216,.08),transparent 19%)}
+  .journey-map{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+  .journey-map.mobile{display:none}
+  .journey-track{fill:none;stroke:url(#journey-gradient);stroke-width:2.4;vector-effect:non-scaling-stroke}
+  .journey-map.mobile .journey-track{stroke:url(#journey-gradient-mobile)}
+  .journey-bead{fill:var(--paper);stroke:#aab6ee;stroke-width:1.5;vector-effect:non-scaling-stroke}
+  .journey-node{position:absolute;left:var(--x);top:var(--y);z-index:2;width:200px;
+                transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;
+                color:var(--ink);text-align:center}
+  .journey-node.up .journey-copy{order:-1;margin:0 0 11px}
+  .journey-dot{position:relative;width:58px;height:58px;display:grid;place-items:center;border-radius:50%;
+               border:1px solid #aab6ee;background:rgba(250,249,247,.94);color:var(--accent);
+               box-shadow:0 8px 24px rgba(39,72,216,.12);transition:transform .28s,background .28s,color .28s,box-shadow .28s}
+  .journey-dot::after{content:"";position:absolute;inset:6px;border:1px solid rgba(39,72,216,.16);border-radius:50%}
+  .journey-dot span{font-family:var(--serif);font-size:13px;font-weight:600;letter-spacing:.08em}
+  .journey-copy{margin-top:11px;padding:8px 12px;border-radius:12px;
+                background:rgba(243,241,237,.86);backdrop-filter:blur(5px)}
+  .journey-copy strong{display:block;font-family:var(--serif);font-size:20px;line-height:1.25;font-weight:600}
+  .journey-copy small{display:block;margin-top:3px;color:var(--muted);font-size:12px;line-height:1.5}
+  .journey-node:hover .journey-dot,.journey-node:focus-visible .journey-dot{
+    transform:scale(1.12);background:var(--accent);color:#fff;box-shadow:0 12px 30px rgba(39,72,216,.24)}
+  .journey-node:focus-visible{outline:2px solid var(--accent);outline-offset:8px;border-radius:16px}
+  .journey-hint{position:absolute;right:24px;bottom:18px;color:var(--muted);font-size:11px;
+                letter-spacing:.12em;text-transform:uppercase}
+  @media(max-width:720px){
+    .journey{height:590px;margin-top:36px}
+    .journey-map.desktop{display:none}
+    .journey-map.mobile{display:block}
+    .journey-node{width:var(--node-width);transform:translate(-50%,-50%)}
+    .journey-node.up .journey-copy{order:0;margin:11px 0 0}
+    .journey-node.node-1{left:48%;top:15%;--node-width:210px}
+    .journey-node.node-2{left:25%;top:40%;--node-width:150px}
+    .journey-node.node-3{left:68%;top:68%;--node-width:190px}
+    .journey-dot{width:52px;height:52px}
+    .journey-copy strong{font-size:18px}
+    .journey-hint{right:18px;bottom:14px}
+  }
 
   /* ---------- works ---------- */
-  .work{padding:96px 0;border-bottom:1px solid var(--line)}
+  .work{padding:96px 0;border-bottom:1px solid var(--line);scroll-margin-top:72px}
   .work:last-of-type{border-bottom:none}
   .w-head{display:grid;grid-template-columns:1fr 300px;gap:40px;align-items:end}
   @media(max-width:820px){.w-head{grid-template-columns:1fr;gap:18px}}
@@ -200,16 +234,46 @@
       每一个项目的起点，都是一个人对着一堆信息，读了很久，却依然做不了决定。
       我的工作是把那堆信息重新组织 —— 先给结论，再展开证据，复杂性按需释放。
     </p>
-    <div class="rows">
-      <div class="row rv"><div class="from">身体姿态</div>
-        <div class="what">久坐的人感知不到自己的坐姿，等到疼痛已经太晚</div>
-        <div class="to">椅子王</div></div>
-      <div class="row rv"><div class="from">留学费用</div>
-        <div class="what">只有静态文字和中介式估算，看不清总账与现金流压力</div>
-        <div class="to">StudyLedger</div></div>
-      <div class="row rv"><div class="from">教材结构</div>
-        <div class="what">上千页 PDF 没有章节，处理步骤繁琐且容易出错</div>
-        <div class="to">ChapterFlow</div></div>
+    <div class="journey rv" aria-label="项目路线图">
+      <svg class="journey-map desktop" viewBox="0 0 1000 390" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="journey-gradient" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#c8c9d0"/>
+            <stop offset=".26" stop-color="#2748d8"/>
+            <stop offset=".72" stop-color="#7890ee"/>
+            <stop offset="1" stop-color="#c8c9d0"/>
+          </linearGradient>
+        </defs>
+        <path class="journey-track" d="M50 300 C125 70 260 40 420 160 C550 260 620 330 730 180 C820 55 910 60 960 110"/>
+        <circle class="journey-bead" cx="50" cy="300" r="5"/>
+        <circle class="journey-bead" cx="960" cy="110" r="5"/>
+      </svg>
+      <svg class="journey-map mobile" viewBox="0 0 320 590" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="journey-gradient-mobile" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#c8c9d0"/>
+            <stop offset=".26" stop-color="#2748d8"/>
+            <stop offset=".72" stop-color="#7890ee"/>
+            <stop offset="1" stop-color="#c8c9d0"/>
+          </linearGradient>
+        </defs>
+        <path class="journey-track" d="M35 25 C90 28 130 55 154 89 C215 170 140 205 80 236 C10 280 88 345 218 401 C292 432 236 520 140 566"/>
+        <circle class="journey-bead" cx="35" cy="25" r="4"/>
+        <circle class="journey-bead" cx="140" cy="566" r="4"/>
+      </svg>
+      <a class="journey-node node-1" style="--x:24%;--y:25%" href="#chairking" aria-label="进入椅子王项目">
+        <span class="journey-dot"><span>01</span></span>
+        <span class="journey-copy"><strong>椅子王</strong><small>身体姿态 → 主动干预</small></span>
+      </a>
+      <a class="journey-node node-2 up" style="--x:56%;--y:72%" href="#studyledger" aria-label="进入 StudyLedger 项目">
+        <span class="journey-dot"><span>02</span></span>
+        <span class="journey-copy"><strong>StudyLedger</strong><small>留学费用 → 预算判断</small></span>
+      </a>
+      <a class="journey-node node-3" style="--x:82%;--y:25%" href="#chapterflow" aria-label="进入 ChapterFlow 项目">
+        <span class="journey-dot"><span>03</span></span>
+        <span class="journey-copy"><strong>ChapterFlow</strong><small>教材结构 → 清晰流程</small></span>
+      </a>
+      <div class="journey-hint">点击圆点进入项目 ↘</div>
     </div>
   </div>
 </section>
@@ -218,7 +282,7 @@
 <div id="works">
 
 <!-- 01 椅子王 -->
-<section class="work wrap">
+<section class="work wrap" id="chairking">
   <div class="w-head">
     <div>
       <div class="w-idx rv">01 / 智能硬件 · 团队项目</div>
@@ -254,7 +318,7 @@
 </section>
 
 <!-- 02 StudyLedger -->
-<section class="work wrap">
+<section class="work wrap" id="studyledger">
   <div class="w-head">
     <div>
       <div class="w-idx rv">02 / 决策可视化</div>
@@ -286,7 +350,7 @@
 </section>
 
 <!-- 03 ChapterFlow -->
-<section class="work wrap">
+<section class="work wrap" id="chapterflow">
   <div class="w-head">
     <div>
       <div class="w-idx rv">03 / 流程向导</div>
