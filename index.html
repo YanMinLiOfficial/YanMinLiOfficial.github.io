@@ -171,14 +171,13 @@
   <div class="wrap hero-in">
     <h1>把<span class="em">过载</span>，<br/>变成<span class="dim">一眼可读的</span>判断。</h1>
     <p class="hero-sub">
-      我做的四件东西看起来毫不相干 —— 财经投研、留学预算、教材处理、一把椅子。
+      我做的三件东西看起来毫不相干 —— 一把椅子、留学预算、教材处理。
       但它们解决的是同一个问题：<b>信息太多，判断太少。</b>
     </p>
     <div class="hero-meta">
-      <span class="chip">AI 投研</span>
+      <span class="chip">智能硬件</span>
       <span class="chip">决策可视化</span>
       <span class="chip">流程向导</span>
-      <span class="chip">智能硬件</span>
     </div>
   </div>
   <div class="scroll-cue">Scroll<i></i></div>
@@ -194,18 +193,15 @@
       我的工作是把那堆信息重新组织 —— 先给结论，再展开证据，复杂性按需释放。
     </p>
     <div class="rows">
-      <div class="row rv"><div class="from">财经资讯</div>
-        <div class="what">公告、财报、新闻、政策堆成山，读完仍不知机会与风险在哪</div>
-        <div class="to">Signal Canvas</div></div>
+      <div class="row rv"><div class="from">身体姿态</div>
+        <div class="what">久坐的人感知不到自己的坐姿，等到疼痛已经太晚</div>
+        <div class="to">椅子王</div></div>
       <div class="row rv"><div class="from">留学费用</div>
         <div class="what">只有静态文字和中介式估算，看不清总账与现金流压力</div>
         <div class="to">StudyLedger</div></div>
       <div class="row rv"><div class="from">教材结构</div>
         <div class="what">上千页 PDF 没有章节，处理步骤繁琐且容易出错</div>
         <div class="to">ChapterFlow</div></div>
-      <div class="row rv"><div class="from">身体姿态</div>
-        <div class="what">久坐的人感知不到自己的坐姿，等到疼痛已经太晚</div>
-        <div class="to">椅子王</div></div>
     </div>
   </div>
 </section>
@@ -213,35 +209,39 @@
 <!-- ===== works ===== -->
 <div id="works">
 
-<!-- 01 Signal Canvas -->
+<!-- 01 椅子王 -->
 <section class="work wrap">
   <div class="w-head">
     <div>
-      <div class="w-idx rv">01 / AI 投研</div>
-      <h1 class="w-title rv">Signal Canvas<em>信号画布</em></h1>
-      <div class="w-role rv"><b>独立开发</b> · Python · 真实数据管道</div>
+      <div class="w-idx rv">01 / 智能硬件 · 团队项目</div>
+      <h1 class="w-title rv">椅子王<em>主动干预的智能健康办公系统</em></h1>
+      <div class="w-role rv"><b>我负责：软件</b>（跨平台客户端 + 姿态识别）· 六人团队 · 指导老师：罗涛</div>
     </div>
     <div class="w-links rv">
-      <a class="btn" href="https://github.com/YanMinLiOfficial/signal-canvas" target="_blank" rel="noopener">GitHub ↗</a>
+      <a class="btn" href="https://github.com/YanMinLiOfficial" target="_blank" rel="noopener">ChairKing ↗</a>
     </div>
   </div>
   <div class="w-body">
-    <div class="rv"><h4>问题</h4><p>散户被公告、财报、新闻淹没：读了很多文章，却形不成判断，更看不见那些「表面无关、暗中影响很大」的链条。</p></div>
-    <div class="rv"><h4>做法</h4><p>把线性资讯转成结构化的机会 / 风险信号：先给一句话结论，再展开影响路径与证据，最后才是关系图谱。</p></div>
-    <div class="rv"><h4>最难的一步</h4><p>挖「暗链」—— 用 GDELT 全球事件图谱做零 LLM 的隐性连接发现（沿用文献知识发现 LBD 的方法），再量化它到底能吃掉多少毛利（bps）。</p></div>
-    <div class="rv"><h4>诚实</h4><p>每条证据都标注：已确认事实 / AI 推断 / 未证实信号。做过点时化、无后视泄漏的验证 —— 并诚实报告负结果。</p></div>
+    <div class="rv"><h4>问题</h4><p>久坐危机真正的缺口不是「不知道久坐有害」，而是<b>感知与干预之间的断层</b> —— 人感觉不到自己正在用错误的姿势，等到腰颈疼痛已经太晚。</p></div>
+    <div class="rv"><h4>我做的部分</h4><p>整套软件：macOS / iOS 的 SwiftUI 客户端（23 个 Swift 文件）、Windows 的 PySide6 客户端，以及底层 BLE 通信与姿态识别管线。</p></div>
+    <div class="rv"><h4>姿态识别</h4><p>坐垫压力矩阵经蓝牙以 ~10Hz 回传，滑动窗口取特征，用决策树模型区分正常、前倾、后仰、翘二郎腿、塌腰驼背等姿态。</p></div>
+    <div class="rv"><h4>克制的干预</h4><p>异常姿态持续超过 120 秒才触发 —— 在健康引导与不打断工作之间取平衡。提醒不是弹窗，而是一棵随专注时长生长的桌面树；久坐过久，它会先枯萎。</p></div>
   </div>
   <div class="tags rv">
-    <span class="tag">SEC EDGAR</span><span class="tag">GDELT / GKG</span><span class="tag">物料性双轴模型</span>
-    <span class="tag">LBD 隐性连接发现</span><span class="tag">可信度分级</span><span class="tag">DeepSeek</span>
+    <span class="tag">SwiftUI (macOS/iOS)</span><span class="tag">PySide6 (Windows)</span><span class="tag">BLE 压力矩阵</span>
+    <span class="tag">决策树姿态分类</span><span class="tag">久坐状态机</span><span class="tag">悬浮迷你窗</span>
   </div>
-  <div class="shots three rv">
-    <figure><img src="assets/img/sc-01-overview.jpg" alt="Signal Canvas 概览页" loading="lazy"/>
-      <figcaption>概览 —— 先结论，后证据</figcaption></figure>
-    <figure><img src="assets/img/sc-03-graph.jpg" alt="信号图谱" loading="lazy"/>
-      <figcaption>信号图谱 —— 按需展开</figcaption></figure>
-    <figure><img src="assets/img/sc-04-detail.jpg" alt="证据回溯" loading="lazy"/>
-      <figcaption>证据回溯到原始财报</figcaption></figure>
+  <div class="shots three photo rv">
+    <figure><img src="assets/img/ck-posture.jpg" alt="翘二郎腿时压力分布实时变化" loading="lazy"/>
+      <figcaption>翘二郎腿 —— 压力分布实时变化并被识别</figcaption></figure>
+    <figure class="ui"><img src="assets/img/ck-app.jpg" alt="ChairKing 计时器与分级提醒" loading="lazy"/>
+      <figcaption>客户端 —— 提醒 → 震动 → 强制的分级流程</figcaption></figure>
+    <figure><img src="assets/img/ck-hardware.jpg" alt="坐垫升降机构" loading="lazy"/>
+      <figcaption>物理干预 —— 坐垫升降机构实拍</figcaption></figure>
+  </div>
+  <div class="w-body" style="margin-top:30px">
+    <div class="rv" style="grid-column:1/-1"><h4>为什么它属于这条主线</h4>
+      <p>这件把<b>身体信号</b>的过载变成一次恰到好处的提醒；另外两件把<b>信息</b>的过载变成判断 —— 本质都是「先感知，再判断，最后才打扰你」。</p></div>
   </div>
 </section>
 
@@ -304,42 +304,6 @@
       <figcaption>自动检测 1005 条书签</figcaption></figure>
     <figure><img src="assets/img/cf-04-split.jpg" alt="按章节拆分" loading="lazy"/>
       <figcaption>按章节拆分，命名实时预览</figcaption></figure>
-  </div>
-</section>
-
-<!-- 04 椅子王 -->
-<section class="work wrap">
-  <div class="w-head">
-    <div>
-      <div class="w-idx rv">04 / 智能硬件 · 团队项目</div>
-      <h1 class="w-title rv">椅子王<em>主动干预的智能健康办公系统</em></h1>
-      <div class="w-role rv"><b>我负责：软件</b>（跨平台客户端 + 姿态识别）· 六人团队 · 指导老师：罗涛</div>
-    </div>
-    <div class="w-links rv">
-      <a class="btn" href="https://github.com/YanMinLiOfficial" target="_blank" rel="noopener">ChairKing ↗</a>
-    </div>
-  </div>
-  <div class="w-body">
-    <div class="rv"><h4>问题</h4><p>久坐危机真正的缺口不是「不知道久坐有害」，而是<b>感知与干预之间的断层</b> —— 人感觉不到自己正在用错误的姿势，等到腰颈疼痛已经太晚。</p></div>
-    <div class="rv"><h4>我做的部分</h4><p>整套软件：macOS / iOS 的 SwiftUI 客户端（23 个 Swift 文件）、Windows 的 PySide6 客户端，以及底层 BLE 通信与姿态识别管线。</p></div>
-    <div class="rv"><h4>姿态识别</h4><p>坐垫压力矩阵经蓝牙以 ~10Hz 回传，滑动窗口取特征，用决策树模型区分正常、前倾、后仰、翘二郎腿、塌腰驼背等姿态。</p></div>
-    <div class="rv"><h4>克制的干预</h4><p>异常姿态持续超过 120 秒才触发 —— 在健康引导与不打断工作之间取平衡。提醒不是弹窗，而是一棵随专注时长生长的桌面树；久坐过久，它会先枯萎。</p></div>
-  </div>
-  <div class="tags rv">
-    <span class="tag">SwiftUI (macOS/iOS)</span><span class="tag">PySide6 (Windows)</span><span class="tag">BLE 压力矩阵</span>
-    <span class="tag">决策树姿态分类</span><span class="tag">久坐状态机</span><span class="tag">悬浮迷你窗</span>
-  </div>
-  <div class="shots three photo rv">
-    <figure><img src="assets/img/ck-posture.jpg" alt="翘二郎腿时压力分布实时变化" loading="lazy"/>
-      <figcaption>翘二郎腿 —— 压力分布实时变化并被识别</figcaption></figure>
-    <figure class="ui"><img src="assets/img/ck-app.jpg" alt="ChairKing 计时器与分级提醒" loading="lazy"/>
-      <figcaption>客户端 —— 提醒 → 震动 → 强制的分级流程</figcaption></figure>
-    <figure><img src="assets/img/ck-hardware.jpg" alt="坐垫升降机构" loading="lazy"/>
-      <figcaption>物理干预 —— 坐垫升降机构实拍</figcaption></figure>
-  </div>
-  <div class="w-body" style="margin-top:30px">
-    <div class="rv" style="grid-column:1/-1"><h4>为什么它属于这条主线</h4>
-      <p>前三件把<b>信息</b>的过载变成判断，这一件把<b>身体信号</b>的过载变成一次恰到好处的提醒 —— 同样是「先感知，再判断，最后才打扰你」。</p></div>
   </div>
 </section>
 
